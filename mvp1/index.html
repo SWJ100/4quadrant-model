@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiPasquale-Wheaton 4-Quadrant Model</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.0.1/math.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar: Inputs -->
+        <aside class="sidebar-left">
+            <h2>Model Inputs</h2>
+
+            <div class="section">
+                <h3>Functions</h3>
+                <div class="input-group">
+                    <label for="func-ne">NE: Demand D(S, E)</label>
+                    <input type="text" id="func-ne" value="E - 0.5 * S" placeholder="e.g. E - 0.5 * S">
+                    <small>Returns Rent (R)</small>
+                </div>
+                <div class="input-group">
+                    <label for="func-nw">NW: Price P(R, i)</label>
+                    <input type="text" id="func-nw" value="R / i" placeholder="e.g. R / i">
+                    <small>Returns Price (P)</small>
+                </div>
+                <div class="input-group">
+                    <label for="func-sw">SW: Cost C(P)</label>
+                    <input type="text" id="func-sw" value="(P - 50) / 0.1" placeholder="e.g. (P - 50) / 10">
+                    <small>Returns Construction (C)</small>
+                </div>
+                <div class="input-group">
+                    <label for="func-se">SE: Stock Adj. &Delta;S</label>
+                    <input type="text" id="func-se" value="C - 0.05 * S" placeholder="e.g. C - 0.05 * S">
+                    <small>Returns Change in Stock (&Delta;S)</small>
+                </div>
+                <button id="btn-update-funcs">Update Functions</button>
+            </div>
+
+            <div class="section">
+                <h3>Exogenous Variables</h3>
+
+                <div class="variable-control">
+                    <label for="var-e">E (Economy)</label>
+                    <input type="range" id="slider-e" min="0" max="200" step="1" value="100">
+                    <input type="number" id="input-e" value="100">
+                </div>
+
+                <div class="variable-control">
+                    <label for="var-i">i (Cap Rate)</label>
+                    <input type="range" id="slider-i" min="0.01" max="0.20" step="0.005" value="0.05">
+                    <input type="number" id="input-i" value="0.05" step="0.001">
+                </div>
+
+                <div class="variable-control">
+                    <label for="var-delta">&delta; (Depreciation)</label>
+                    <input type="range" id="slider-delta" min="0.01" max="0.20" step="0.005" value="0.05">
+                    <input type="number" id="input-delta" value="0.05" step="0.001">
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Presets</h3>
+                <button class="preset-btn" data-preset="increase-demand">Positive Demand Shock</button>
+                <button class="preset-btn" data-preset="rate-cut">Interest Rate Cut</button>
+                <button class="preset-btn" data-preset="supply-constraint">Supply Constraint</button>
+                <button id="btn-reset">Reset to Default</button>
+            </div>
+
+            <div id="error-message" class="error hidden"></div>
+        </aside>
+
+        <!-- Main Content: Chart -->
+        <main class="main-content">
+            <h1>DiPasquale-Wheaton Model</h1>
+            <div id="chart-container"></div>
+        </main>
+
+        <!-- Right Sidebar: Results -->
+        <aside class="sidebar-right">
+            <h2>Equilibrium Results</h2>
+            <div id="results-table-container">
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>Var</th>
+                            <th>State 1 (Base)</th>
+                            <th>State 2 (New)</th>
+                            <th>&Delta;</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows populated by JS -->
+                        <tr id="row-rent">
+                            <td>Rent (R)</td>
+                            <td class="val-s1">-</td>
+                            <td class="val-s2">-</td>
+                            <td class="val-delta">-</td>
+                        </tr>
+                        <tr id="row-price">
+                            <td>Price (P)</td>
+                            <td class="val-s1">-</td>
+                            <td class="val-s2">-</td>
+                            <td class="val-delta">-</td>
+                        </tr>
+                        <tr id="row-constr">
+                            <td>Const (C)</td>
+                            <td class="val-s1">-</td>
+                            <td class="val-s2">-</td>
+                            <td class="val-delta">-</td>
+                        </tr>
+                        <tr id="row-stock">
+                            <td>Stock (S)</td>
+                            <td class="val-s1">-</td>
+                            <td class="val-s2">-</td>
+                            <td class="val-delta">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="legend">
+                <p><span class="dot state1"></span> State 1 (Baseline)</p>
+                <p><span class="dot state2"></span> State 2 (Current)</p>
+            </div>
+            <div class="info-box">
+                <h4>Quadrant Guide</h4>
+                <ul>
+                    <li><strong>NE:</strong> Space Market (Rent Determination)</li>
+                    <li><strong>NW:</strong> Asset Market (Valuation)</li>
+                    <li><strong>SW:</strong> Construction (Asset Price vs Cost)</li>
+                    <li><strong>SE:</strong> Stock Adjustment (Change in Stock)</li>
+                </ul>
+                <button id="btn-export">Export CSV</button>
+            </div>
+        </aside>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

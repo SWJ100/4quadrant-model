@@ -1,0 +1,13 @@
+{
+  "name": "4quadrant-model",
+  "version": "1.0.0",
+  "description": "Interactive DiPasquale-Wheaton Four-Quadrant Model Visualizer",
+  "scripts": {
+    "start": "serve .",
+    "build": "node build.js",
+    "preview": "serve dist"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiPasquale-Wheaton 4-Quadrant Model</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Model Controls</h2>
+
+            <div class="section">
+                <h3>1. Functions</h3>
+                <p class="help-text">Enter functions in strict format. <br>Ex: D(R, E) = E * (400 - 10*R)</p>
+
+                <div class="input-group">
+                    <label>NE: Demand (Space)</label>
+                    <input type="text" id="func-NE" placeholder="D(R, E) = ..." value="D(R, E) = E * (400 - 10*R)">
+                    <div id="err-NE" class="error-msg"></div>
+                </div>
+
+                <div class="input-group">
+                    <label>NW: Valuation (Asset)</label>
+                    <input type="text" id="func-NW" placeholder="P(R, i) = ..." value="P(R, i) = R/i">
+                    <div id="err-NW" class="error-msg"></div>
+                </div>
+
+                <div class="input-group">
+                    <label>SW: Construction (Asset)</label>
+                    <input type="text" id="func-SW" placeholder="P(C) = ..." value="P(C) = 200 + 5*C">
+                    <div id="err-SW" class="error-msg"></div>
+                </div>
+
+                <div class="input-group">
+                    <label>SE: Stock Adj (Property)</label>
+                    <input type="text" id="func-SE" placeholder="S = ..." value="S = C/delta">
+                    <div id="err-SE" class="error-msg"></div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>2. Variables</h3>
+
+                <div class="var-control">
+                    <label>Economy (E)</label>
+                    <div class="range-wrap">
+                        <input type="range" id="slider-E" min="0" max="200" value="100">
+                        <input type="number" id="val-E" value="100" min="0" max="200">
+                    </div>
+                </div>
+
+                <div class="var-control">
+                    <label>Interest Rate (i)</label>
+                    <div class="range-wrap">
+                        <input type="range" id="slider-i" min="0.01" max="0.15" step="0.01" value="0.05">
+                        <input type="number" id="val-i" value="0.05" min="0.01" max="0.15" step="0.01">
+                    </div>
+                </div>
+
+                <div class="var-control">
+                    <label>Depreciation (&delta;)</label>
+                    <div class="range-wrap">
+                        <input type="range" id="slider-delta" min="0.01" max="0.10" step="0.01" value="0.05">
+                        <input type="number" id="val-delta" value="0.05" min="0.01" max="0.10" step="0.01">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section actions">
+                <button id="btn-save-1" class="btn primary">Save to State 1 (Blue)</button>
+                <button id="btn-save-2" class="btn secondary">Save to State 2 (Red)</button>
+                <button id="btn-reset" class="btn outline">Reset All</button>
+            </div>
+
+            <div class="section">
+                <h3>Equilibrium Data</h3>
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>State 1</th>
+                            <th>State 2</th>
+                            <th>&Delta;</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Rent (R*)</td>
+                            <td id="s1-R">-</td>
+                            <td id="s2-R">-</td>
+                            <td id="diff-R">-</td>
+                        </tr>
+                        <tr>
+                            <td>Price (P*)</td>
+                            <td id="s1-P">-</td>
+                            <td id="s2-P">-</td>
+                            <td id="diff-P">-</td>
+                        </tr>
+                        <tr>
+                            <td>Const (C*)</td>
+                            <td id="s1-C">-</td>
+                            <td id="s2-C">-</td>
+                            <td id="diff-C">-</td>
+                        </tr>
+                        <tr>
+                            <td>Stock (S*)</td>
+                            <td id="s1-S">-</td>
+                            <td id="s2-S">-</td>
+                            <td id="diff-S">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section help">
+                <details>
+                    <summary>Model Help</summary>
+                    <p><strong>NE Quadrant:</strong> Space Market Demand.</p>
+                    <p><strong>NW Quadrant:</strong> Asset Valuation (Rent to Price).</p>
+                    <p><strong>SW Quadrant:</strong> Construction Cost (Price to Cost).</p>
+                    <p><strong>SE Quadrant:</strong> Stock Adjustment (Construction to Stock).</p>
+                </details>
+            </div>
+
+        </div>
+
+        <!-- Main Chart Area -->
+        <div class="main-content">
+            <div id="chart-container"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
